@@ -6,11 +6,11 @@ try {
   const { WORDS, SOURCE_BOOKS, wordsInRoom } = await server.ssrLoadModule("/src/domain/words.ts")
   const { PREFIXES, PREFIX_VOCAB, matchesPrefixFilter, parsePrefixFilter } = await server.ssrLoadModule("/src/domain/prefixVocab.ts")
   assert.deepEqual([...PREFIXES], ["trans", "pro", "pre", "in", "re", "st", "con", "sub", "under", "fac", "ide", "fund", "soc"])
-  assert.equal(PREFIX_VOCAB.length, 706)
-  assert.equal(new Set(PREFIX_VOCAB.map((entry) => entry.word.toLowerCase())).size, 706)
+  assert.equal(PREFIX_VOCAB.length, 491)
+  assert.equal(new Set(PREFIX_VOCAB.map((entry) => entry.word.toLowerCase())).size, 491)
   assert.deepEqual(
     Object.fromEntries(PREFIXES.map((prefix) => [prefix, PREFIX_VOCAB.filter((entry) => entry.prefix === prefix).length])),
-    { trans: 17, pro: 52, pre: 42, in: 156, re: 173, st: 82, con: 117, sub: 30, under: 9, fac: 9, ide: 7, fund: 3, soc: 9 },
+    { trans: 12, pro: 36, pre: 24, in: 115, re: 129, st: 55, con: 68, sub: 18, under: 9, fac: 7, ide: 6, fund: 3, soc: 9 },
   )
   assert.equal(new Set(PREFIX_VOCAB.map((entry) => entry.id)).size, PREFIX_VOCAB.length)
   for (const entry of PREFIX_VOCAB) {
@@ -20,58 +20,54 @@ try {
     assert(entry.meaning.length > 0)
     assert(!/[\u2E80-\u2FDF]/.test(entry.meaning), entry.meaning)
   }
-  assert.equal(PREFIX_VOCAB.find((entry) => entry.word === "transact").meaning, "vt. vi. 做业务，做交易")
-  assert.equal(PREFIX_VOCAB.find((entry) => entry.word === "resident").meaning, "n. 居民，住户；住院实习医生；adj. (在某地) 居住的")
-  assert.equal(PREFIX_VOCAB.find((entry) => entry.word === "proclaim").meaning, "vt. 宣布，声明；表明，显示")
+  assert.equal(PREFIX_VOCAB.find((entry) => entry.word === "transact").meaning, "vt. vi. 做业务,做交易")
+  assert.equal(PREFIX_VOCAB.find((entry) => entry.word === "resident").meaning, "n. 居民,住戶;住院实习医生;adj. (在某地) 居住的")
+  assert.equal(PREFIX_VOCAB.find((entry) => entry.word === "proclaim").meaning, "vt. 宣布,声明;表明,显示")
   assert.equal(PREFIX_VOCAB.find((entry) => entry.word === "concur").meaning, "vi. vt. (与某人) 意见一致,同意")
   assert.equal(PREFIX_VOCAB.find((entry) => entry.word === "consumption").meaning, "n. 消耗 (量);食用 (量);消费")
   assert.equal(PREFIX_VOCAB.find((entry) => entry.word === "statistic").meaning, "n. 统计数字 (或资料);统计学")
-  assert.equal(PREFIX_VOCAB.find((entry) => entry.word === "stray").meaning, "vi. 走失;离题,走神;有外遇 adj. 走失的,离群的;零星的 n. 走失的宠物;离群的人或物")
-  assert.equal(PREFIX_VOCAB.find((entry) => entry.word === "subconscious").meaning, "adj. 潜意识的；n. 潜意识")
-  assert.equal(PREFIX_VOCAB.find((entry) => entry.word === "subject").meaning, "n. 主题；学科；对象；主语；臣民；adj. 易遭…的；取决于…的；受…支配；vt. 使臣服，使顺从；使遭受")
-  assert.equal(PREFIX_VOCAB.find((entry) => entry.word === "subway").meaning, "n. 地铁；地下通道")
-  assert.equal(PREFIX_VOCAB.find((entry) => entry.word === "undergo").meaning, "vt. 经历，经受，遭受")
-  assert.equal(PREFIX_VOCAB.find((entry) => entry.word === "underneath").meaning, "prep. adv. 在…下面；在内心深处；n. 底层，底部")
-  assert.equal(PREFIX_VOCAB.find((entry) => entry.word === "undertaking").meaning, "n. 任务，项目，事业；承诺")
+  assert.equal(PREFIX_VOCAB.find((entry) => entry.word === "subconscious").meaning, "adj. 潜意识的 n. 潜意识")
+  assert.equal(PREFIX_VOCAB.find((entry) => entry.word === "subject").meaning, "n. 主题;学科;对象;主语;臣民 adj. 易遭...的;取决于...的;受...支配 vt. 使臣服,使顺从;使遭受")
+  assert.equal(PREFIX_VOCAB.find((entry) => entry.word === "subway").meaning, "n. 地铁;地下通道")
+  assert.equal(PREFIX_VOCAB.find((entry) => entry.word === "undergo").meaning, "vt. 经历,经受,遭受")
+  assert.equal(PREFIX_VOCAB.find((entry) => entry.word === "underneath").meaning, "prep. adv. 在...下面;在内心深处 n. 底层,底部")
+  assert.equal(PREFIX_VOCAB.find((entry) => entry.word === "undertaking").meaning, "n. 任务,项目,事业;承诺")
   const facWords = [
-    ["facade", 2789, "n. 建筑物正面；（虚假的）表象"],
-    ["facet", 1143, "n. 部分，方面；（宝石的）小平面"],
-    ["facial", 3604, "adj. 面部的，脸上的；n. 面部护理"],
-    ["facilitate", 63, "vt. 促进，使便利"],
-    ["facility", 2011, "n. 设备，设施；特色功能；天资"],
-    ["faction", 3897, "n. 派别，派系；派系之争"],
-    ["factor", 2364, "n. 因素，要素；因子，因数；倍数；vt. 把…因素包括进去"],
-    ["factual", 3073, "adj. 与事实有关的，真实的"],
-    ["faculty", 3374, "n. 全体教员；院系；机能；能力"],
+    ["facilitate", 63, "vt. 促进,使便利"],
+    ["facility", 2011, "n. 设备,设施;特色功能;天资"],
+    ["factor", 2364, "n. 因素,要素;因子,因数;倍数;vt. 把...因素包括进去"],
+    ["factual", 3073, "adj. 与事实有关的,真实的"],
+    ["faculty", 3374, "n. 全体教员;院系;机能;能力"],
+    ["facial", 3604, "adj. 面部的,脸上的;n. 面部护理"],
+    ["faction", 3897, "n. 派别,派系;派系之争"],
   ]
   assert.deepEqual(
     PREFIX_VOCAB.filter((entry) => entry.prefix === "fac").map((entry) => [entry.word, entry.number, entry.meaning]),
     facWords,
   )
   const ideWords = [
-    ["idealize", 58, "vt. 将…视为理想，将…理想化"],
-    ["identity", 85, "n. 身份，本体；特性，个性；相同"],
-    ["ideology", 359, "n. 思想体系，意识形态"],
-    ["identify", 406, "vt. 认出，确认，识别；发现，查明；显示身份"],
-    ["identification", 737, "n. 确认，识别；身份证明；确定"],
-    ["identical", 3776, "adj. 完全相同的，同样的"],
-    ["ideomotor", 3792, "adj. 观念运动的"],
+    ["idealize", 58, "vt. 将...视为理想,将...理想化"],
+    ["identity", 85, "n. 身份,本体;特性,个性;相同"],
+    ["ideology", 359, "n. 思想体系,意识形态"],
+    ["identify", 406, "vt. 认出,确认,识别;发现,查明;显示身份"],
+    ["identification", 737, "n. 确认,识别;身份证明;确定"],
+    ["identical", 3776, "adj. 完全相同的,同样的"],
   ]
   const fundWords = [
-    ["fund", 1852, "n. 基金，专款；资金；大量；vt. 资助，为…提供资金"],
-    ["funding", 2039, "n. 资金，拨款"],
-    ["fundamental", 2785, "adj. 根本的，最重要的；基础的；n. 根本，基础"],
+    ["fund", 1852, "n. 基金,专款;资金;大量;vt. 资助,为...提供资金"],
+    ["funding", 2039, "n. 资金,拨款"],
+    ["fundamental", 2785, "adj. 根本的,最重要的;基础的;n. 根本,基础"],
   ]
   const socWords = [
-    ["society", undefined, "n. 社会；社团"],
-    ["social", undefined, "adj. 社会的；社交的"],
-    ["societal", undefined, "adj. 社会层面的（书面、作文好用）"],
-    ["socialize", undefined, "v. 社交；交往"],
+    ["society", undefined, "n. 社会;社团"],
+    ["social", undefined, "adj. 社会的;社交的"],
+    ["societal", undefined, "adj. 社会层面的(书面、作文好用)"],
+    ["socialize", undefined, "v. 社交;交往"],
     ["sociable", 1686, "adj. 善于交际的"],
     ["sociology", 590, "n. 社会学"],
     ["sociologist", undefined, "n. 社会学家"],
     ["socialism", undefined, "n. 社会主义"],
-    ["socialist", undefined, "n./adj. 社会主义者；社会主义的"],
+    ["socialist", undefined, "n./adj. 社会主义者;社会主义的"],
   ]
   assert.equal(parsePrefixFilter("soc"), "soc")
   assert.equal(parsePrefixFilter("ide"), "ide")
@@ -82,9 +78,14 @@ try {
   )
   assert.deepEqual(
     PREFIX_VOCAB.filter((entry) => entry.number == null).map((entry) => entry.word),
-    ["society", "social", "societal", "socialize", "sociologist", "socialism", "socialist"],
+    ["continuous", "society", "social", "societal", "socialize", "sociologist", "socialism", "socialist"],
   )
-  for (const word of ["socioeconomic", "sociocultural", "sociopolitical", "sociolinguistic", "sociolinguistics", "socialization", "socialisation", "sociobiology"]) {
+  const continuous = PREFIX_VOCAB.find((entry) => entry.word === "continuous")
+  assert.equal(continuous.prefix, "con")
+  assert.equal(continuous.meaning, "adj. 持续的，连续的；进行式的")
+  assert.equal(continuous.number, undefined)
+  assert.equal(matchesPrefixFilter(continuous, "con+4"), false)
+  for (const word of ["socioeconomic", "sociocultural", "sociopolitical", "sociolinguistic", "sociolinguistics", "socialization", "socialisation", "sociobiology", "conceal", "conquer", "consent", "stray", "ideomotor", "facade", "facet"]) {
     assert.equal(PREFIX_VOCAB.some((entry) => entry.word.toLowerCase() === word), false, word)
   }
   assert.deepEqual(
@@ -96,25 +97,20 @@ try {
     fundWords,
   )
   const conPlus4Words = [
-    ["conform", 9], ["connote", 206], ["console", 212], ["conceit", 280], ["conquer", 381],
-    ["concert", 413], ["conceal", 543], ["concave", 578], ["concept", 643], ["condole", 915],
-    ["convict", 1039], ["consume", 1060], ["confirm", 1187], ["contour", 1253], ["consist", 1287],
-    ["concise", 1312], ["contain", 1438], ["conjure", 1452], ["consort", 1685], ["contest", 2005],
-    ["concede", 3067], ["convene", 3110], ["congest", 3128], ["consent", 3135], ["conduct", 3373],
-    ["concern", 3537], ["concord", 3759], ["context", 3831], ["convert", 3877], ["confine", 3896],
-    ["consult", 4004],
+    ["concave", 578], ["concept", 643], ["concern", 3537], ["concert", 413],
+    ["conduct", 3373], ["confine", 3896], ["confirm", 1187], ["conform", 9],
+    ["consist", 1287], ["console", 212], ["consult", 4004], ["consume", 1060],
+    ["contain", 1438], ["contest", 2005], ["context", 3831], ["convert", 3877],
   ]
   assert.equal(parsePrefixFilter("con+4"), "con+4")
   assert.equal(parsePrefixFilter("con 4"), "con+4")
   assert.equal(parsePrefixFilter("con"), "con")
   const conPlus4 = PREFIX_VOCAB.filter((entry) => matchesPrefixFilter(entry, "con+4"))
-  assert.equal(conPlus4.length, 31)
-  assert.deepEqual(
-    conPlus4.map((entry) => [entry.word, entry.number]).sort((a, b) => a[0].localeCompare(b[0])),
-    conPlus4Words.slice().sort((a, b) => a[0].localeCompare(b[0])),
-  )
-  assert.equal(PREFIX_VOCAB.filter((entry) => entry.prefix === "con" && matchesPrefixFilter(entry, "con+4")).length, 31)
-  assert.equal(PREFIX_VOCAB.filter((entry) => matchesPrefixFilter(entry, "con")).length, 117)
+  assert.equal(conPlus4.length, 16)
+  assert.deepEqual(conPlus4.map((entry) => [entry.word, entry.number]), conPlus4Words)
+  assert.equal(PREFIX_VOCAB.filter((entry) => entry.prefix === "con" && matchesPrefixFilter(entry, "con+4")).length, 16)
+  assert.equal(PREFIX_VOCAB.filter((entry) => matchesPrefixFilter(entry, "con")).length, 68)
+  assert.equal(PREFIX_VOCAB.length + conPlus4.length, 507)
   const { randomCandidate } = await server.ssrLoadModule("/src/domain/schedule.ts")
   const { mergeStores, parseStoreJson, serializeStore, selfCheckMerge } = await server.ssrLoadModule("/src/domain/mergeProgress.ts")
   const { totalsFor } = await server.ssrLoadModule("/src/domain/progressCounts.ts")
