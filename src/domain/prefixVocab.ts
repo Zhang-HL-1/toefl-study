@@ -1,8 +1,13 @@
 import prefixVocabFile from "../data/prefixVocab.json"
 
-export const PREFIXES = ["trans", "pro", "pre", "in", "re", "st", "con", "sub", "under", "fac", "ide", "fund", "soc"] as const
+export const PREFIXES = ["trans", "pro", "pre", "in", "re", "st", "con", "sub", "under", "fac", "ide", "fund", "soc", "-ference"] as const
 
 export type PrefixId = (typeof PREFIXES)[number]
+
+/** Visible affix mark. A leading hyphen is already the mark, so "-ference" stays "-ference". */
+export function prefixLabel(prefix: PrefixId): string {
+  return prefix.startsWith("-") ? prefix : `${prefix}-`
+}
 
 export interface PrefixEntry {
   id: string

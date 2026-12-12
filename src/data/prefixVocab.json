@@ -2476,6 +2476,26 @@
         "word": "socialist",
         "meaning": "n./adj. 社会主义者;社会主义的"
       }
+    ],
+    "-ference": [
+      {
+        "word": "inference",
+        "meaning": "n. 推论，推断的结果；推理，推断"
+      },
+      {
+        "number": 2676,
+        "word": "reference",
+        "meaning": "n. 提到;参考 (书目);推荐信;vt. 查阅,参考"
+      },
+      {
+        "word": "conference",
+        "meaning": "n. 会议"
+      },
+      {
+        "number": 3172,
+        "word": "preference",
+        "meaning": "n. 偏好;优惠,优待"
+      }
     ]
   }
 }

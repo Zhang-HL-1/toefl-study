@@ -4,19 +4,23 @@ import { createServer } from "vite"
 const server = await createServer({ server: { middlewareMode: true } })
 try {
   const { WORDS, SOURCE_BOOKS, wordsInRoom } = await server.ssrLoadModule("/src/domain/words.ts")
-  const { PREFIXES, PREFIX_VOCAB, matchesPrefixFilter, parsePrefixFilter } = await server.ssrLoadModule("/src/domain/prefixVocab.ts")
-  assert.deepEqual([...PREFIXES], ["trans", "pro", "pre", "in", "re", "st", "con", "sub", "under", "fac", "ide", "fund", "soc"])
-  assert.equal(PREFIX_VOCAB.length, 491)
-  assert.equal(new Set(PREFIX_VOCAB.map((entry) => entry.word.toLowerCase())).size, 491)
+  const { PREFIXES, PREFIX_VOCAB, matchesPrefixFilter, parsePrefixFilter, prefixLabel } = await server.ssrLoadModule("/src/domain/prefixVocab.ts")
+  assert.deepEqual([...PREFIXES], ["trans", "pro", "pre", "in", "re", "st", "con", "sub", "under", "fac", "ide", "fund", "soc", "-ference"])
+  assert.equal(PREFIX_VOCAB.length, 495)
+  assert.equal(new Set(PREFIX_VOCAB.map((entry) => entry.word.toLowerCase())).size, 493)
   assert.deepEqual(
     Object.fromEntries(PREFIXES.map((prefix) => [prefix, PREFIX_VOCAB.filter((entry) => entry.prefix === prefix).length])),
-    { trans: 12, pro: 36, pre: 24, in: 115, re: 129, st: 55, con: 68, sub: 18, under: 9, fac: 7, ide: 6, fund: 3, soc: 9 },
+    { trans: 12, pro: 36, pre: 24, in: 115, re: 129, st: 55, con: 68, sub: 18, under: 9, fac: 7, ide: 6, fund: 3, soc: 9, "-ference": 4 },
   )
+  assert.equal(prefixLabel("soc"), "soc-")
+  assert.equal(prefixLabel("-ference"), "-ference")
   assert.equal(new Set(PREFIX_VOCAB.map((entry) => entry.id)).size, PREFIX_VOCAB.length)
   for (const entry of PREFIX_VOCAB) {
     if (entry.number == null) assert.equal(entry.id, `${entry.prefix}-${entry.word.toLowerCase()}`)
     else assert.equal(entry.id, `${entry.prefix}-${entry.number}`)
-    assert(entry.word.toLowerCase().startsWith(entry.prefix), entry.word)
+    const word = entry.word.toLowerCase()
+    if (entry.prefix.startsWith("-")) assert(word.endsWith(entry.prefix.slice(1)), entry.word)
+    else assert(word.startsWith(entry.prefix), entry.word)
     assert(entry.meaning.length > 0)
     assert(!/[\u2E80-\u2FDF]/.test(entry.meaning), entry.meaning)
   }
@@ -72,22 +76,53 @@ try {
   assert.equal(parsePrefixFilter("soc"), "soc")
   assert.equal(parsePrefixFilter("ide"), "ide")
   assert.equal(parsePrefixFilter("fund"), "fund")
+  assert.equal(parsePrefixFilter("-ference"), "-ference")
+  assert.equal(parsePrefixFilter("ference"), "all")
   assert.deepEqual(
     PREFIX_VOCAB.filter((entry) => matchesPrefixFilter(entry, "soc")).map((entry) => [entry.word, entry.number, entry.meaning]),
     socWords,
   )
   assert.deepEqual(
     PREFIX_VOCAB.filter((entry) => entry.number == null).map((entry) => entry.word),
-    ["continuous", "society", "social", "societal", "socialize", "sociologist", "socialism", "socialist"],
+    ["continuous", "society", "social", "societal", "socialize", "sociologist", "socialism", "socialist", "inference", "conference"],
   )
   const continuous = PREFIX_VOCAB.find((entry) => entry.word === "continuous")
   assert.equal(continuous.prefix, "con")
   assert.equal(continuous.meaning, "adj. 持续的，连续的；进行式的")
   assert.equal(continuous.number, undefined)
   assert.equal(matchesPrefixFilter(continuous, "con+4"), false)
-  for (const word of ["socioeconomic", "sociocultural", "sociopolitical", "sociolinguistic", "sociolinguistics", "socialization", "socialisation", "sociobiology", "conceal", "conquer", "consent", "stray", "ideomotor", "facade", "facet"]) {
+  for (const word of ["socioeconomic", "sociocultural", "sociopolitical", "sociolinguistic", "sociolinguistics", "socialization", "socialisation", "sociobiology", "conceal", "conquer", "consent", "stray", "ideomotor", "facade", "facet", "deference", "circumference"]) {
     assert.equal(PREFIX_VOCAB.some((entry) => entry.word.toLowerCase() === word), false, word)
   }
+  assert.deepEqual(
+    PREFIX_VOCAB.filter((entry) => entry.word === "indifference").map((entry) => [entry.prefix, entry.number, entry.meaning]),
+    [["in", 3599, "n. 不感兴趣,不关心,冷淡"]],
+  )
+  const ferenceWords = [
+    ["inference", undefined, "n. 推论，推断的结果；推理，推断"],
+    ["reference", 2676, "n. 提到;参考 (书目);推荐信;vt. 查阅,参考"],
+    ["conference", undefined, "n. 会议"],
+    ["preference", 3172, "n. 偏好;优惠,优待"],
+  ]
+  assert.deepEqual(
+    PREFIX_VOCAB.filter((entry) => matchesPrefixFilter(entry, "-ference")).map((entry) => [entry.word, entry.number, entry.meaning]),
+    ferenceWords,
+  )
+  assert.equal(PREFIX_VOCAB.filter((entry) => entry.prefix === "-ference" && (entry.number === 1370 || entry.number === 3008)).length, 0)
+  assert.deepEqual(
+    PREFIX_VOCAB.filter((entry) => entry.word === "reference").map((entry) => [entry.prefix, entry.number, entry.meaning]),
+    [
+      ["re", 2676, "n. 提到;参考 (书目);推荐信;vt. 查阅,参考"],
+      ["-ference", 2676, "n. 提到;参考 (书目);推荐信;vt. 查阅,参考"],
+    ],
+  )
+  assert.deepEqual(
+    PREFIX_VOCAB.filter((entry) => entry.word === "preference").map((entry) => [entry.prefix, entry.number, entry.meaning]),
+    [
+      ["pre", 3172, "n. 偏好;优惠,优待"],
+      ["-ference", 3172, "n. 偏好;优惠,优待"],
+    ],
+  )
   assert.deepEqual(
     PREFIX_VOCAB.filter((entry) => matchesPrefixFilter(entry, "ide")).map((entry) => [entry.word, entry.number, entry.meaning]),
     ideWords,
@@ -110,7 +145,7 @@ try {
   assert.deepEqual(conPlus4.map((entry) => [entry.word, entry.number]), conPlus4Words)
   assert.equal(PREFIX_VOCAB.filter((entry) => entry.prefix === "con" && matchesPrefixFilter(entry, "con+4")).length, 16)
   assert.equal(PREFIX_VOCAB.filter((entry) => matchesPrefixFilter(entry, "con")).length, 68)
-  assert.equal(PREFIX_VOCAB.length + conPlus4.length, 507)
+  assert.equal(PREFIX_VOCAB.length + conPlus4.length, 511)
   const { randomCandidate } = await server.ssrLoadModule("/src/domain/schedule.ts")
   const { mergeStores, parseStoreJson, serializeStore, selfCheckMerge } = await server.ssrLoadModule("/src/domain/mergeProgress.ts")
   const { totalsFor } = await server.ssrLoadModule("/src/domain/progressCounts.ts")
