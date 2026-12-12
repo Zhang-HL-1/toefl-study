@@ -1,8 +1,10 @@
 import { useMemo, useState } from "react"
 import { useSearchParams } from "react-router-dom"
 import {
+  isPrefixId,
   matchesPrefixFilter,
   parsePrefixFilter,
+  prefixLabel,
   PREFIXES,
   PREFIX_SOURCE,
   PREFIX_SUBSETS,
@@ -28,7 +30,7 @@ export function Prefix() {
     for (const id of PREFIXES) {
       next.push({
         id,
-        label: `${id}-`,
+        label: prefixLabel(id),
         count: PREFIX_VOCAB.filter((entry) => entry.prefix === id).length,
         subset: false,
       })
@@ -57,7 +59,8 @@ export function Prefix() {
 
   const visible = filtered.slice(0, page * PAGE_SIZE)
   const activeSubset = PREFIX_SUBSETS.find((subset) => subset.id === prefix)
-  const caption = prefix === "all" ? "全部前缀" : activeSubset ? `${activeSubset.label} · ${activeSubset.hint}` : `${prefix}-`
+  const caption = prefix === "all" ? "全部前缀" : activeSubset ? `${activeSubset.label} · ${activeSubset.hint}` : isPrefixId(prefix) ? prefixLabel(prefix) : prefix
+  const wordCount = new Set(PREFIX_VOCAB.map((entry) => entry.word.toLowerCase())).size
 
   function choosePrefix(next: PrefixFilterId | "all") {
     setPage(1)
@@ -72,8 +75,8 @@ export function Prefix() {
         <p className="eyebrow">Prefix vocabulary</p>
         <h1>词缀</h1>
         <p className="lede">
-          {PREFIX_VOCAB.length} 个共享前缀的词，用来对照阅读填空里容易混在一起的 trans-、pro-、pre-、in-、re-、st-、con-、sub-、under-、fac-、ide-、fund-、soc-。
-          有《{PREFIX_SOURCE.title}》词头的条目标出书号。con+4 选出 con 开头且后面正好 4 个字母的词，这些词仍在 con- 里。释义默认展开，也可以先藏起来再回忆。
+          {wordCount} 个不重复的词，{PREFIX_VOCAB.length} 行，用来对照阅读填空里容易混在一起的 trans-、pro-、pre-、in-、re-、st-、con-、sub-、under-、fac-、ide-、fund-、soc- 和词尾 -ference。
+          有《{PREFIX_SOURCE.title}》词头的条目标出书号。con+4 选出 con 开头且后面正好 4 个字母的词，这些词仍在 con- 里。-ference 收 inference、reference、conference、preference；reference 和 preference 仍在 re-、pre- 里，inference 和 conference 不是书中词头，不标书号。释义默认展开，也可以先藏起来再回忆。
         </p>
       </header>
 
@@ -150,7 +153,7 @@ export function Prefix() {
                   <span className="word-line">
                     <span className="word-lemma">{entry.word}</span>
                     <span className="word-pos">
-                      {entry.number != null ? `${entry.prefix}- · #${entry.number}` : `${entry.prefix}-`}
+                      {entry.number != null ? `${prefixLabel(entry.prefix)} · #${entry.number}` : prefixLabel(entry.prefix)}
                     </span>
                   </span>
                   {open ? (
