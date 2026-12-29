@@ -6,11 +6,11 @@ try {
   const { WORDS, SOURCE_BOOKS, wordsInRoom } = await server.ssrLoadModule("/src/domain/words.ts")
   const { PREFIXES, PREFIX_VOCAB, matchesPrefixFilter, parsePrefixFilter, prefixLabel } = await server.ssrLoadModule("/src/domain/prefixVocab.ts")
   assert.deepEqual([...PREFIXES], ["trans", "pro", "pre", "in", "re", "st", "con", "sub", "under", "fac", "ide", "fund", "soc", "-ference"])
-  assert.equal(PREFIX_VOCAB.length, 495)
-  assert.equal(new Set(PREFIX_VOCAB.map((entry) => entry.word.toLowerCase())).size, 493)
+  assert.equal(PREFIX_VOCAB.length, 496)
+  assert.equal(new Set(PREFIX_VOCAB.map((entry) => entry.word.toLowerCase())).size, 494)
   assert.deepEqual(
     Object.fromEntries(PREFIXES.map((prefix) => [prefix, PREFIX_VOCAB.filter((entry) => entry.prefix === prefix).length])),
-    { trans: 12, pro: 36, pre: 24, in: 115, re: 129, st: 55, con: 68, sub: 18, under: 9, fac: 7, ide: 6, fund: 3, soc: 9, "-ference": 4 },
+    { trans: 12, pro: 36, pre: 24, in: 115, re: 129, st: 56, con: 68, sub: 18, under: 9, fac: 7, ide: 6, fund: 3, soc: 9, "-ference": 4 },
   )
   assert.equal(prefixLabel("soc"), "soc-")
   assert.equal(prefixLabel("-ference"), "-ference")
@@ -30,6 +30,14 @@ try {
   assert.equal(PREFIX_VOCAB.find((entry) => entry.word === "concur").meaning, "vi. vt. (与某人) 意见一致,同意")
   assert.equal(PREFIX_VOCAB.find((entry) => entry.word === "consumption").meaning, "n. 消耗 (量);食用 (量);消费")
   assert.equal(PREFIX_VOCAB.find((entry) => entry.word === "statistic").meaning, "n. 统计数字 (或资料);统计学")
+  const stWords = PREFIX_VOCAB.filter((entry) => entry.prefix === "st").map((entry) => entry.word)
+  const sturdyIndex = stWords.indexOf("sturdy")
+  assert.equal(stWords[sturdyIndex - 1], "stunt")
+  assert.equal(stWords[sturdyIndex + 1], "stylish")
+  assert.deepEqual(
+    PREFIX_VOCAB.filter((entry) => entry.word === "sturdy").map((entry) => [entry.prefix, entry.number, entry.meaning]),
+    [["st", 3466, "adj. 牢固的,强壮的;坚定的"]],
+  )
   assert.equal(PREFIX_VOCAB.find((entry) => entry.word === "subconscious").meaning, "adj. 潜意识的 n. 潜意识")
   assert.equal(PREFIX_VOCAB.find((entry) => entry.word === "subject").meaning, "n. 主题;学科;对象;主语;臣民 adj. 易遭...的;取决于...的;受...支配 vt. 使臣服,使顺从;使遭受")
   assert.equal(PREFIX_VOCAB.find((entry) => entry.word === "subway").meaning, "n. 地铁;地下通道")
@@ -145,7 +153,7 @@ try {
   assert.deepEqual(conPlus4.map((entry) => [entry.word, entry.number]), conPlus4Words)
   assert.equal(PREFIX_VOCAB.filter((entry) => entry.prefix === "con" && matchesPrefixFilter(entry, "con+4")).length, 16)
   assert.equal(PREFIX_VOCAB.filter((entry) => matchesPrefixFilter(entry, "con")).length, 68)
-  assert.equal(PREFIX_VOCAB.length + conPlus4.length, 511)
+  assert.equal(PREFIX_VOCAB.length + conPlus4.length, 512)
   const { randomCandidate } = await server.ssrLoadModule("/src/domain/schedule.ts")
   const { mergeStores, parseStoreJson, serializeStore, selfCheckMerge } = await server.ssrLoadModule("/src/domain/mergeProgress.ts")
   const { totalsFor } = await server.ssrLoadModule("/src/domain/progressCounts.ts")
